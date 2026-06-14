@@ -161,6 +161,63 @@ def partition_task(data, labels, shots=1):
     return (support_data, support_labels), (query_data, query_labels)
 
 
+def split_task(data, labels, ways, shots, queries):
+    """
+
+    **Description**
+
+    Splits a task batch into support and query sets with explicit ways/shots/queries specification.
+
+    This is a convenience function that replaces the duplicated numpy index arithmetic
+    found across multiple Lightning modules and example scripts.
+
+    Assumes the data is organized with ``(shots + queries)`` samples per class,
+    interleaved by class: ``[class0_sample0, class0_sample1, ..., class1_sample0, ...]``.
+
+    **Arguments**
+
+    * **data** (Tensor) - Task batch data of shape ``(ways * (shots + queries), ...)``.
+    * **labels** (Tensor) - Task batch labels of shape ``(ways * (shots + queries),)``.
+    * **ways** (int) - Number of classes per task.
+    * **shots** (int) - Number of support samples per class.
+    * **queries** (int) - Number of query samples per class.
+
+    **Returns**
+
+    * **support_data** (Tensor)
+    * **support_labels** (Tensor)
+    * **query_data** (Tensor)
+    * **query_labels** (Tensor)
+
+    **Example**
+
+    ~~~python
+    batch = taskset.sample()
+    data, labels = batch
+    s_data, s_labels, q_data, q_labels = split_task(data, labels, ways=5, shots=5, queries=15)
+    ~~~
+    """
+    import numpy as np
+
+    samples_per_class = shots + queries
+    assert data.size(0) == ways * samples_per_class, (
+        f'Expected {ways * samples_per_class} samples, got {data.size(0)}.'
+    )
+
+    support_indices = np.zeros(data.size(0), dtype=bool)
+    selection = np.arange(ways) * samples_per_class
+    for offset in range(shots):
+        support_indices[selection + offset] = True
+    query_indices = ~support_indices
+
+    return (
+        data[support_indices],
+        labels[support_indices],
+        data[query_indices],
+        labels[query_indices],
+    )
+
+
 class OnDeviceDataset(torch.utils.data.TensorDataset):
 
     """

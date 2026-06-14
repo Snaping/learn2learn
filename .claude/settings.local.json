@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(python -m pytest tests/unit/test_refactor.py -v --tb=short)",
+      "Bash(python -c \"from learn2learn.algorithms.base import MetaLearningAlgorithm; print\\(''base OK''\\)\")",
+      "Bash(python -c \"from learn2learn.algorithms.maml import MAML; print\\(''maml OK''\\)\")",
+      "Bash(python -c \":*)",
+      "Bash(python -m pytest tests/unit/test_refactor.py -v --tb=short -x)",
+      "Bash(python -m pytest tests/unit/test_refactor.py tests/integration/test_algorithms.py -v --tb=short)"
+    ]
+  }
+}

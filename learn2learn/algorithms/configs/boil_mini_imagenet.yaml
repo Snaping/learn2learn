@@ -1,0 +1,33 @@
+# BOIL on mini-ImageNet benchmark configuration
+algorithm:
+  name: BOIL
+  variant: body          # 'body' or 'head'
+  lr: 0.01
+  num_steps: 5
+  first_order: false
+
+model:
+  name: CNN4
+  ways: 5
+  hidden_size: 32
+
+benchmark:
+  name: mini-imagenet
+  train_ways: 5
+  train_shots: 5
+  train_queries: 15
+  test_ways: 5
+  test_shots: 5
+  test_queries: 15
+
+training:
+  meta_lr: 0.001
+  meta_batch_size: 20
+  num_epochs: 50
+  scheduler_step: 20
+  scheduler_decay: 0.5
+  seed: 42
+
+expected_performance:
+  test_accuracy_range: [0.48, 0.53]
+  reference: "Oh et al. 2021"
