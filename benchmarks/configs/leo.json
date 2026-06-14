@@ -1,0 +1,5 @@
+{
+    "inner_lr": 0.1,
+    "kl_weight": 0.001,
+    "orthogonality_weight": 0.001
+}

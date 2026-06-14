@@ -99,6 +99,14 @@ class GBML(torch.nn.Module):
         # can compute the gradient of compute_update's parameters.
         self._params_updated = False
 
+    def meta_update(self, loss, optimizer=None, retain_graph=False):
+        """Outer-loop update; see `MetaLearningAlgorithm.meta_update`."""
+        loss.backward(retain_graph=retain_graph)
+        if optimizer is not None:
+            optimizer.step()
+            optimizer.zero_grad()
+        return loss
+
     def forward(self, *args, **kwargs):
         return self.module(*args, **kwargs)
 
@@ -200,3 +208,10 @@ class GBML(torch.nn.Module):
         )
         self.diff_sgd(self.module, updates)
         self._params_updated = True
+
+
+# Register GBML as a virtual subclass of MetaLearningAlgorithm so that
+# isinstance(gbml, MetaLearningAlgorithm) holds, without altering GBML's MRO or
+# its attribute-delegation behavior.
+from learn2learn.algorithms.meta_algorithm import MetaLearningAlgorithm
+MetaLearningAlgorithm.register(GBML)

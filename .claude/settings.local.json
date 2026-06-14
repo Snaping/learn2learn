@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pip list)",
+      "Bash(python -c \"import learn2learn; print\\(''''l2l'''', learn2learn.__version__\\)\")",
+      "Bash(python -c \"import learn2learn.data; print\\(''''data ok''''\\)\")",
+      "Bash(ls learn2learn/data/*.c learn2learn/data/*.pyd learn2learn/data/*.so)",
+      "Bash(ls learn2learn/_utils*)",
+      "Bash(grep -rliE \"matplotlib|seaborn|tensorboard|wandb|dashboard\" --include=*.py .)",
+      "Bash(grep -rliE \"tqdm\" --include=*.py learn2learn examples)",
+      "Bash(grep -rliE \"benchmark\" --include=*.py learn2learn)"
+    ]
+  }
+}

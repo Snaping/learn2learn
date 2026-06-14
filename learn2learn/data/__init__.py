@@ -8,3 +8,10 @@ from . import transforms
 from .meta_dataset import MetaDataset, UnionMetaDataset, FilteredMetaDataset
 from .task_dataset import TaskDataset, Taskset, DataDescription
 from .utils import OnDeviceDataset, partition_task, InfiniteIterator
+from .sampling import (
+    ClassBalancedNWaysKShots,
+    HardExampleKShots,
+    ProgressiveNWays,
+)
+from .cache import CachedTaskset
+from .loaders import FewShotDataLoader

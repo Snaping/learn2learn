@@ -4,7 +4,7 @@ import torch as th
 from torch import nn
 from torch.autograd import grad
 
-from learn2learn.algorithms.base_learner import BaseLearner
+from learn2learn.algorithms.meta_algorithm import MetaLearningAlgorithm
 from learn2learn.utils import clone_module, clone_parameters
 
 
@@ -63,7 +63,7 @@ def meta_sgd_update(model, lrs=None, grads=None):
     return model
 
 
-class MetaSGD(BaseLearner):
+class MetaSGD(MetaLearningAlgorithm):
     """
 
     [[Source]](https://github.com/learnables/learn2learn/blob/master/learn2learn/algorithms/meta_sgd.py)

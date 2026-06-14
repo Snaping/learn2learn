@@ -3,7 +3,7 @@
 import traceback
 from torch.autograd import grad
 
-from learn2learn.algorithms.base_learner import BaseLearner
+from learn2learn.algorithms.meta_algorithm import MetaLearningAlgorithm
 from learn2learn.utils import clone_module, update_module
 
 
@@ -47,7 +47,7 @@ def maml_update(model, lr, grads=None):
     return update_module(model)
 
 
-class MAML(BaseLearner):
+class MAML(MetaLearningAlgorithm):
     """
     [[Source]](https://github.com/learnables/learn2learn/blob/master/learn2learn/algorithms/maml.py)
 
